@@ -4,6 +4,7 @@ Una simulación interactiva de propagación epidemiológica basada en el modelo 
 
 ## Características
 
+- **Interfaz moderna**: Menú de configuración con diseño profesional y componentes estilizados
 - **Modelo SEIRD completo**: Incluye todos los estados epidemiológicos
 - **Estratificación por edad**: Diferentes perfiles de riesgo por grupos etarios
 - **Heterogeneidad intra-grupo**: Variabilidad individual dentro de cada grupo etario
@@ -16,39 +17,41 @@ Una simulación interactiva de propagación epidemiológica basada en el modelo 
 - **Radios de contacto individuales**: Cada persona tiene su propio radio de contacto
 - **Eficacia vacunal individual**: Variabilidad en la respuesta a la vacunación
 - **Visualización en tiempo real**: Interfaz gráfica interactiva con indicadores especiales
-- **Análisis de datos avanzado**: Herramientas comprehensivas de análisis y visualización
-- **Análisis de heterogeneidad**: Herramientas para estudiar la variabilidad poblacional
+- **Análisis automático**: Dashboard unificado generado al finalizar la simulación
+- **Exportación completa**: Datos CSV y gráficas en alta resolución
 
 ## Estructura del Proyecto
 
 ```
 ProyectoInfecciones/
-├── main.py                 
+├── main.py                 # Punto de entrada principal
+├── requirements.txt        # Dependencias del proyecto
 ├── config/
 │   ├── __init__.py
-│   └── constants.py    
+│   └── constants.py        # Constantes y configuración
 ├── src/
 │   ├── __init__.py
 │   ├── models/
 │   │   ├── __init__.py
-│   │   ├── parameters.py  # Clase de parámetros
-│   │   └── person.py      # Modelo de persona con heterogeneidad
+│   │   ├── parameters.py   # Clase de parámetros
+│   │   └── person.py       # Modelo de persona con heterogeneidad
 │   ├── ui/
 │   │   ├── __init__.py
-│   │   ├── components.py  # Componentes de UI
-│   │   ├── menu_screen.py # Pantalla de menú
-│   │   └── simulation_screen.py # Pantalla de simulación
+│   │   ├── modern_components.py    # Componentes de UI modernos
+│   │   ├── modern_menu_screen.py   # Pantalla de menú moderna
+│   │   └── simulation_screen.py    # Pantalla de simulación
 │   ├── simulation/
 │   │   ├── __init__.py
-│   │   ├── engine.py      # Motor de simulación
-│   │   ├── wall_system.py # Sistema de paredes y barreras
-│   │   └── recovery_system.py # Sistema de recuperación avanzado
+│   │   ├── engine.py               # Motor de simulación
+│   │   ├── wall_system.py         # Sistema de paredes y barreras
+│   │   └── recovery_system.py     # Sistema de recuperación avanzado
 │   └── data/
 │       ├── __init__.py
-│       ├── collector.py   # Recolección y análisis de datos
+│       ├── collector.py            # Recolección y análisis de datos
+│       ├── graphics_manager.py     # Gestor de gráficas
 │       ├── heterogeneity_analyzer.py # Análisis de heterogeneidad
-│       └── advanced_analyzer.py # Análisis avanzado integral
-└── README.md              # Este archivo
+│       └── advanced_analyzer.py    # Análisis avanzado integral
+└── README.md               # Este archivo
 ```
 
 ## Instalación y Uso
@@ -58,17 +61,19 @@ ProyectoInfecciones/
 - pygame
 - pandas
 - matplotlib
+- numpy
 
 ### Instalación de dependencias
 ```bash
-pip install pygame pandas matplotlib
+pip install -r requirements.txt
+# O instalar individualmente:
+pip install pygame pandas matplotlib numpy
 ```
 
 ### Ejecución
 ```bash
 # Ejecutar la simulación principal
 python main.py
-
 ```
 
 ## Controles
@@ -122,24 +127,6 @@ Implementa **contención automática** que mantiene a toda la población dentro 
 - **Simplicidad**: No requiere controles adicionales
 - **Realismo**: Simula límites naturales de una comunidad contenida
 
-La simulación incluye un **sistema avanzado de paredes** que permite crear entornos urbanos realistas:
-
-### Tipos de Paredes
-- **Sólidas (púrpura)**: Bloquean completamente el movimiento y la transmisión
-- **Permeables (rosa punteada)**: Reducen velocidad de movimiento y transmisión, pero permiten cierto paso
-
-### Layouts Disponibles
-1. **Sin paredes**: Espacio completamente abierto
-2. **Ciudad básica**: Calles principales y algunos edificios
-3. **Barrios separados**: Comunidades con conexiones limitadas
-4. **Hospital central**: Área protegida central con entradas controladas
-5. **Edificios complejos**: Múltiples estructuras de diferentes tamaños
-
-### Efectos en la Simulación
-- **Movimiento**: Las personas rebotan en paredes sólidas, se ralentizan en permeables
-- **Transmisión**: Las paredes sólidas bloquean contagios, las permeables los reducen
-- **Realismo**: Simula efectos de infraestructura urbana en propagación epidemiológica
-
 ## Sistema de Recuperación Avanzado
 
 Implementa un **modelo de recuperación sofisticado** con múltiples factores:
@@ -189,17 +176,18 @@ La simulación incluye **heterogeneidad individual** dentro de cada grupo etario
 
 ### Nuevas Herramientas de Análisis
 
-#### Análisis Comprensivo (Tecla A)
+### Análisis Automático al Finalizar
+- **Dashboard unificado**: Generado automáticamente al terminar la simulación
 - **Figuras epidemiológicas**: Curvas SEIRD e infectados por grupo etario
 - **Análisis de recuperación**: Distribución de tiempos y efectos a largo plazo
 - **Métricas por edad**: Tiempos promedio de recuperación por grupo
 - **Velocidad de propagación**: Dinámica de transmisión en el tiempo
 - **Resumen estadístico**: Métricas clave consolidadas
 
-#### Gráficas Organizadas (Tecla G)
-- **Sistema anti-amontonamiento**: Muestra gráficas espaciadas en el tiempo
+### Exportación Automática
 - **Guardado automático**: Todas las figuras se guardan en alta resolución
-- **Orden por prioridad**: Visualización organizada y lógica
+- **Archivo CSV**: Datos temporales detallados
+- **Dashboard PNG**: Resumen visual completo en una imagen
 
 #### Métricas Avanzadas
 - **Recovery por grupos de edad**: Tiempos y efectos diferenciados
@@ -229,10 +217,12 @@ La simulación incluye **heterogeneidad individual** dentro de cada grupo etario
 
 ## Resultados
 
-Al finalizar cada simulación se generan:
-- **Archivo CSV** con datos temporales detallados
-- **Gráficos** de las curvas epidemiológicas
-- **Métricas clave**: Pico de infección, ataque, mortalidad total, etc.
+Al finalizar cada simulación se generan automáticamente:
+- **Archivo CSV** con datos temporales detallados (`simulation_data.csv`)
+- **Dashboard unificado** con todas las gráficas importantes en una sola figura
+- **Imágenes en alta resolución** guardadas en la carpeta `graficas_simulacion/`
+- **Resumen en consola** con métricas clave: pico de infección, tasa de ataque, mortalidad total, estadísticas de recuperación
+- **Análisis de heterogeneidad** impreso en consola con comparación teórica vs observada
 
 ## Mejoras Implementadas
 
@@ -250,10 +240,13 @@ Al finalizar cada simulación se generan:
 - Fácil extensión y modificación
 
 ### Características Técnicas
-- Patrones de diseño aplicados
-- Separación modelo-vista
-- Gestión centralizada de configuración
-- Manejo de errores mejorado
+- **Arquitectura modular** con separación clara de responsabilidades
+- **Patrones de diseño aplicados** (MVC, Observer)
+- **Interfaz moderna** con componentes personalizados de Pygame
+- **Gestión centralizada** de configuración y constantes
+- **Manejo robusto de errores** con fallbacks apropiados
+- **Gestor de gráficas** que previene amontonamiento de ventanas
+- **Exportación automática** de resultados en múltiples formatos
 
 ## Posibles Extensiones
 
