@@ -23,11 +23,10 @@ Una simulación interactiva de propagación epidemiológica basada en el modelo 
 
 ```
 ProyectoInfecciones/
-├── main.py                 # Archivo original (monolítico)
-├── main_new.py            # Nuevo punto de entrada
+├── main.py                 
 ├── config/
 │   ├── __init__.py
-│   └── constants.py       # Constantes y configuración
+│   └── constants.py    
 ├── src/
 │   ├── __init__.py
 │   ├── models/
@@ -49,8 +48,6 @@ ProyectoInfecciones/
 │       ├── collector.py   # Recolección y análisis de datos
 │       ├── heterogeneity_analyzer.py # Análisis de heterogeneidad
 │       └── advanced_analyzer.py # Análisis avanzado integral
-├── test_heterogeneity.py  # Script de prueba de heterogeneidad
-├── test_advanced_systems.py # Script de prueba de sistemas avanzados
 └── README.md              # Este archivo
 ```
 
@@ -70,13 +67,8 @@ pip install pygame pandas matplotlib
 ### Ejecución
 ```bash
 # Ejecutar la simulación principal
-python main_new.py
+python main.py
 
-# Probar la heterogeneidad (opcional)
-python test_heterogeneity.py
-
-# Probar sistemas avanzados (paredes y recuperación)
-python test_advanced_systems.py
 ```
 
 ## Controles
