@@ -6,9 +6,9 @@ import pygame
 from config.constants import *
 from src.simulation.engine import SimulationEngine
 from src.models.parameters import SimulationParams
-import matplotlib.pyplot as plt
 from src.data.heterogeneity_analyzer import HeterogeneityAnalyzer
 from src.data.advanced_analyzer import AdvancedDataAnalyzer
+from src.data.graphics_manager import graphics_manager
 
 
 class SimulationScreen:
@@ -46,16 +46,6 @@ class SimulationScreen:
                     self.paused = not self.paused
                 elif event.key == pygame.K_r:
                     self._restart_simulation()
-                elif event.key == pygame.K_h:
-                    self._show_heterogeneity_analysis()
-                elif event.key == pygame.K_v:
-                    self._show_recovery_stats()
-                elif event.key == pygame.K_a:
-                    self._show_comprehensive_analysis()
-                elif event.key == pygame.K_g:
-                    self._show_all_graphics_organized()
-                elif event.key == pygame.K_d:
-                    self._create_dashboard()
                 elif event.key == pygame.K_ESCAPE:
                     return "menu"
                     
@@ -66,80 +56,32 @@ class SimulationScreen:
         self.simulation = SimulationEngine(self.params, self.population_size, self.initial_infected)
         self.paused = False
 
-    def _show_heterogeneity_analysis(self):
-        """Muestra análisis de heterogeneidad de la población actual"""        
+    def _generate_all_analysis(self):
+        """Genera todos los análisis y gráficas de la simulación"""
         try:
-            analyzer = HeterogeneityAnalyzer(self.simulation.population)
-            analyzer.print_heterogeneity_summary()
-            analyzer.compare_with_theoretical()
-            analyzer.plot_heterogeneity_distributions(use_manager=True)
-        except Exception as e:
-            print(f"Error en análisis de heterogeneidad: {e}")
-    
-    def _show_recovery_stats(self):
-        """Muestra estadísticas del sistema de recuperación"""
-        try:
-            self.simulation.recovery_system.print_recovery_summary()
-        except Exception as e:
-            print(f"Error al mostrar estadísticas de recuperación: {e}")
-    
-    def _show_comprehensive_analysis(self):
-        """Muestra análisis comprensivo usando advanced_analyzer"""
-        from src.data.advanced_analyzer import AdvancedDataAnalyzer
-        
-        try:
-            analyzer = AdvancedDataAnalyzer(self.simulation)
-            analyzer.plot_comprehensive_analysis(use_manager=True)
-        except Exception as e:
-            print(f"Error en análisis comprensivo: {e}")
-    
-    def _show_all_graphics_organized(self):
-        """Muestra todas las gráficas de forma organizada"""
-        from src.data.graphics_manager import graphics_manager
-        from src.data.advanced_analyzer import AdvancedDataAnalyzer
-        from src.data.heterogeneity_analyzer import HeterogeneityAnalyzer
-        
-        try:
-            print("\n🎨 GENERANDO GRÁFICAS ORGANIZADAS...")
+            print("\n GENERANDO ANÁLISIS COMPLETO...")
             
-            # Limpiar gráficas anteriores
-            graphics_manager.clear_all()
+            # Crear directorio para gráficas
+            import os
+            save_dir = "graficas_simulacion"
+            os.makedirs(save_dir, exist_ok=True)
             
-            # 1. Análisis comprensivo (sin figuras básicas para evitar duplicación)
-            analyzer = AdvancedDataAnalyzer(self.simulation)
-            analyzer.plot_comprehensive_analysis(use_manager=True)
-            
-            # 2. Análisis de heterogeneidad
-            het_analyzer = HeterogeneityAnalyzer(self.simulation.population)
-            het_analyzer.plot_heterogeneity_distributions(use_manager=True)
-            
-            # Mostrar todas organizadas SIN dashboard para evitar duplicación
-            graphics_manager.show_all_organized(save_dir="graficas_simulacion", create_dashboard=False)
-            
-        except Exception as e:
-            print(f"Error al generar gráficas organizadas: {e}")
-            # Fallback al método original
-            self.simulation.plot_results("Resultados de la Simulación SEIRD")
-    
-    def _create_dashboard(self):
-        """Crea un dashboard unificado compacto (solo una figura resumen)"""
-        
-        try:
-            print("\n📊 CREANDO DASHBOARD UNIFICADO...")
-            
-            # Crear solo la figura unificada compacta (sin manager)
+            # Crear solo el dashboard unificado (sin figuras separadas)
             analyzer = AdvancedDataAnalyzer(self.simulation)
             dashboard_fig = analyzer._create_unified_comprehensive_figure(
-                save_path="dashboard_resumen.png"
+                save_path=f"{save_dir}/dashboard_resumen.png"
             )
             
             if dashboard_fig:
-                print("Dashboard unificado creado y mostrado")
+                print(" Dashboard unificado creado y mostrado")
             else:
-                print("Error al crear dashboard")
-                
+                print(" No se pudo crear dashboard, usando método básico")
+                self.simulation.plot_results("Resultados de la Simulación SEIRD")
+            
         except Exception as e:
-            print(f"Error al crear dashboard: {e}")
+            print(f" Error al generar análisis: {e}")
+            # Fallback al método básico
+            self.simulation.plot_results("Resultados de la Simulación SEIRD")
 
     def update(self):
         """Actualiza el estado de la simulación"""
@@ -174,12 +116,6 @@ class SimulationScreen:
             "CONTROLES:",
             "SPACE: Pausa/Play",
             "R: Reiniciar",
-            "W: Cambiar paredes",
-            "H: Análisis heterog.",
-            "V: Stats recovery",
-            "A: Análisis completo",
-            "G: Gráficas organizadas",
-            "D: Dashboard unificado",
             "ESC: Menú principal",
             "",
             "PARÁMETROS:",
@@ -276,15 +212,15 @@ class SimulationScreen:
             csv_path = self.simulation.save_data("simulation_data.csv")
             print(f"Datos guardados en: {csv_path}")
             
-            # Mostrar resumen completo
+            # Mostrar resumen completo en consola
             self.simulation.print_full_summary()
             
-            # Generar gráficos organizados
-            self._show_all_graphics_organized()
+            # Generar análisis completo (todas las gráficas)
+            self._generate_all_analysis()
             
         except Exception as e:
             print(f"Error al finalizar la simulación: {e}")
-            # Fallback al método original
+            # Fallback básico
             try:
                 self.simulation.plot_results("Resultados de la Simulación SEIRD")
             except Exception as e2:

@@ -90,12 +90,6 @@ python test_advanced_systems.py
 ### Durante la Simulación
 - **SPACE**: Pausar/Reanudar
 - **R**: Reiniciar simulación
-- **W**: Cambiar layout de paredes (5 opciones disponibles)
-- **H**: Mostrar análisis de heterogeneidad poblacional
-- **V**: Mostrar estadísticas de recuperación avanzada
-- **A**: Mostrar análisis comprensivo (múltiples figuras separadas)
-- **G**: Mostrar todas las gráficas organizadas (sin amontonamiento)
-- **D**: Crear dashboard unificado compacto
 - **ESC**: Volver al menú principal
 
 ## Parámetros Configurables
@@ -231,17 +225,9 @@ La simulación incluye **heterogeneidad individual** dentro de cada grupo etario
 ## Controles de Simulación
 
 ### Controles Básicos
-- **ESPACIO**: Pausar/reanudar simulación
+- **SPACE**: Pausar/reanudar simulación
 - **R**: Reiniciar simulación
-- **D**: Activar/desactivar distanciamiento social
-- **Q**: Activar/desactivar cuarentena estricta
-- **L**: Activar/desactivar lockdown temporal
-- **T**: Exportar datos temporales a CSV
 - **ESC**: Volver al menú principal
-
-### Controles de Análisis
-- **V**: Abrir panel de análisis avanzado y estadísticas de recuperación
-- **H**: Mostrar análisis de heterogeneidad por grupo etario
 
 ### Visualización
 - Personas se muestran con colores según estado epidemiológico
